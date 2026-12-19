@@ -11,6 +11,7 @@
  * @copyright Franck Paul contact@open-time.net
  * @copyright GPL-2.0 https://www.gnu.org/licenses/gpl-2.0.html
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\cloneEntry;
@@ -186,7 +187,10 @@ class Manage
         $active_post = $settings->getBool('active_post', false);
         $active_page = $settings->getBool('active_page', false);
 
-        App::backend()->page()->openModule(My::name());
+        App::backend()->page()->openModule(
+            My::name(),
+            App::backend()->page()->jsConfirmClose('options')
+        );
 
         echo App::backend()->page()->breadcrumb(
             [
@@ -214,7 +218,7 @@ class Manage
                 (new Para())->items([
                     (new Submit(['saveconfig'], __('Save configuration')))
                         ->accesskey('s'),
-                    ... My::hiddenFields(),
+                    ...My::hiddenFields(),
                 ]),
             ])
             ->render();
