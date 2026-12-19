@@ -18,9 +18,9 @@ if (isset($this) && is_object($this) && method_exists($this, 'registerModule') &
         'Clone Entry',
         'Make a clone of entry',
         'Franck Paul',
-        '10.0',
+        '10.1',
         [
-            'date'        => '2026-11-08T10:11:03+0100',
+            'date'        => '2026-12-19T10:44:09+0100',
             'requires'    => [['core', '2.40']],
             'permissions' => 'My',
             'type'        => 'plugin',
